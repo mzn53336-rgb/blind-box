@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الصندوق السري — تجربة إهداء فاخرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --card: #141418;
+      --burgundy: #6b0f1a;
+      --burgundy-bright: #8a1524;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.18);
+      --text: #f5f2eb;
+      --muted: #b5afa4;
+      --border: rgba(212, 175, 55, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Cairo", "Tajawal", sans-serif;
+      background: radial-gradient(circle at top, #28070c 0%, var(--bg) 58%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+    .container { max-width: 760px; margin: 0 auto; padding: 28px 18px 70px; }
+    .card {
+      background: linear-gradient(180deg, rgba(20, 20, 24, 0.96), rgba(13, 13, 16, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(26px, 5vw, 38px); color: #fff; }
+    p.lead { color: var(--muted); margin: 0 0 22px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .option-btn {
+      width: 100%;
+      background: #19191f;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 15px;
+      text-align: right;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .option-btn:hover, .option-btn.active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, var(--burgundy), #2a090e);
+      color: #fff;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--burgundy-bright), var(--burgundy));
+      color: #fff;
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 13px 22px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .progress-wrap { height: 8px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
+    .progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--burgundy-bright), var(--gold)); transition: width 0.25s ease; }
+    input, textarea {
+      width: 100%;
+      background: #0f0f13;
+      border: 1px solid rgba(255,255,255,0.16);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      margin-top: 10px;
+    }
+    .row { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    .tier-card {
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 16px;
+      padding: 16px;
+      background: #17171d;
+      cursor: pointer;
+    }
+    .tier-card.active { border-color: var(--gold); background: var(--gold-soft); }
+    .tier-price { font-size: 24px; font-weight: 800; color: var(--gold); }
+    .muted { color: var(--muted); font-size: 14px; }
+    .hidden { display: none; }
+    .policy-box { margin-top: 16px; padding: 14px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); font-size: 14px; }
+    .wa-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 14px;
+      background: #1f6f43;
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+    }
+    .wa-btn.disabled { opacity: 0.45; pointer-events: none; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #15151a; border: 1px solid var(--border); border-radius: 18px; max-width: 520px; width: 100%; padding: 22px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--gold); color: #111; font-weight: 700; padding: 10px 18px;
+      border-radius: 999px; opacity: 0; transition: opacity 0.2s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card" id="introSection">
+      <div class="badge">دمشق • إهداء سري فاخر</div>
+      <h1>الصندوق السري</h1>
+      <p class="lead">
+        تجربة إهداء مصممة خصيصاً لأي شخص — شريك، صديق، فرد من العائلة، أو حتى لنفسك. أجب عن 15 سؤالاً لتحصل على رمز طلب خاص وتأكيد الفئة عبر واتساب وشام كاش.
+      </p>
+      <div class="muted" style="margin-bottom: 8px;">اختر صفة المرسل (صاحب الطلب):</div>
+      <div class="grid-2" style="margin-bottom: 18px;">
+        <button type="button" class="option-btn active" data-sender="ذكر">أنا المرسل: ذكر</button>
+        <button type="button" class="option-btn" data-sender="أنثى">أنا المرسل: أنثى</button>
+      </div>
+      <button type="button" class="btn-primary" id="startQuizBtn">ابدأ الاختبار السري</button>
+    </div>
+
+    <div class="card hidden" id="quizSection">
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="muted" id="stepCounter">السؤال 1 من 15</div>
+      <h2 id="questionTitle" style="margin: 8px 0 14px;"></h2>
+      <div class="grid-2" id="optionsGrid"></div>
+      <input type="text" id="extraNoteInput" placeholder="إضافة تفصيل اختياري (مثال: ذوق محدد أو ملاحظة قصيرة)..." />
+      <div class="row">
+        <button type="button" class="btn-secondary" id="prevBtn">السابق</button>
+        <button type="button" class="btn-primary" id="nextBtn" style="flex:1;">التالي</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="resultSection">
+      <div class="badge" id="orderCodeBadge">رمز الطلب: BB_000</div>
+      <h2>تم تجهيز ملف الصندوق السري</h2>
+      <p class="lead" id="auraSummary"></p>
+
+      <div class="muted" style="margin-bottom: 8px;">اختر فئة الصندوق:</div>
+      <div class="grid-3" id="tiersGrid">
+        <div class="tier-card active" data-tier="$25">
+          <div class="tier-price">$25</div>
+          <div class="muted">أو ما يعادلها بالليرة السورية</div>
+        </div>
+        <div class="tier-card" data-tier="$50">
+          <div class="tier-price">$50</div>
+          <div class="muted">أو ما يعادلها بالليرة السورية</div>
+        </div>
+        <div class="tier-card" data-tier="$100">
+          <div class="tier-price">$100</div>
+          <div class="muted">أو ما يعادلها بالليرة السورية</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <input type="text" id="senderAreaInput" placeholder="منطقة المرسل / المستلم في دمشق" />
+        <input type="text" id="phoneInput" placeholder="رقم للتواصل (اختياري)" />
+      </div>
+
+      <div class="policy-box">
+        <label style="display:flex; gap:10px; align-items:flex-start; cursor:pointer;">
+          <input type="checkbox" id="policyCheckbox" style="width:auto; margin-top:4px;" />
+          <span>
+            أوافق على <a href="#" id="openPolicyBtn" style="color:var(--gold);">سياسة الاستخدام</a> (لا استرجاع لاختلاف الذوق، الاستبدال للتلف فقط، والدفع المسبق عبر شام كاش).
+          </span>
+        </label>
+      </div>
+
+      <a id="whatsappLink" class="wa-btn disabled" href="#" target="_blank" rel="noopener">
+        إتمام الطلب وتأكيد شام كاش عبر واتساب
+      </a>
+
+      <div style="margin-top: 22px;">
+        <button type="button" class="btn-secondary" id="togglePromptBtn" style="width:100%;">
+          إظهار / إخفاء برومبت التحليل للـ AI (للمنظم)
+        </button>
+        <div id="promptPanel" class="hidden" style="margin-top:10px;">
+          <textarea id="aiPromptArea" rows="9" readonly></textarea>
+          <button type="button" class="btn-secondary" id="copyPromptBtn" style="margin-top:8px; width:100%;">نسخ البرومبت</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="policyModal">
+    <div class="modal">
+      <h3 style="margin-top:0; color:var(--gold);">سياسة الاستخدام — الصندوق السري</h3>
+      <ul style="padding-right:18px; color:var(--muted);">
+        <li>المحتوى سرّي ومبني على الإجابات ضمن الفئة المختارة؛ لا يوجد استرجاع بسبب اختلاف الذوق.</li>
+        <li>يُثبّت الطلب بعد إرسال إشعار الدفع عبر شام كاش على واتساب.</li>
+        <li>يتحمّل المرسل صحة بيانات المستلم وموقعه ويُمنع أي إرسال مسيء.</li>
+        <li>الاستبدال يقتصر على التلف الواضح أو النقص الموثق عند الفتح.</li>
+        <li>الأسعار مرجعية وتُعتمد نهائياً (والعملة) عبر واتساب.</li>
+      </ul>
+      <button type="button" class="btn-primary" id="closePolicyBtn">إغلاق</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">تم النسخ</div>
+
+  <script>
+    const WHATSAPP_NUMBER = "963900000000"; // استبدل برقمك الدولي بدون + أو أصفار بادئة
+    const QUESTIONS = [
+      { q: "1. عمر المستلم", options: ["18–24", "25–34", "35–44", "45+"] },
+      { q: "2. هل يفضل الأركيلة أو الدخان أو السجائر الإلكترونية؟", options: ["أركيلة", "دخان", "سجائر إلكترونية", "لا شيء"] },
+      { q: "3. هل المستلم ذكر أم أنثى؟", options: ["ذكر", "أنثى"] },
+      { q: "4. ما هي شخصية المستلم؟", options: ["هادئ ومتأمل", "اجتماعي وحيوي", "عملي ومنظم", "رومانسي وعاطفي"] },
+      { q: "5. لون الشخصية المفضل", options: ["أسود وبرغندي", "أبيض ورمادي", "ذهبي وبني", "أزرق أو أخضر داكن"] },
+      { q: "6. نوع الطعام الذي تفضله الشخصية", options: ["شرقي وشامي", "إيطالي وباستا", "سريع ومقرمش", "صحي وخفيف"] },
+      { q: "7. المشروب الأقرب لمزاجه اليومي", options: ["قهوة مرة", "لاتيه أو بارد", "شاي وأعشاب", "عصائر أو طاقة"] },
+      { q: "8. كيف يفضل قضاء وقت الفراغ؟", options: ["مقاهي وسهر", "منزل وراحة", "سفر ومشاوير", "رياضة وحركة"] },
+      { q: "9. الأسلوب الأقرب لإطلالته", options: ["كلاسيك رسمي", "كاجوال عصري", "ستريت وير", "فخم ولافت"] },
+      { q: "10. أكثر الروائح جذباً له", options: ["عود وشرقي", "فرنسي هادئ", "فانيليا ودافئ", "حمضيات ومنعش"] },
+      { q: "11. يميل أكثر للقطع العملية أم التذكارية؟", options: ["استخدام يومي", "لمسة ديكور", "إكسسوار ظاهر", "مفاجأة غير متوقعة"] },
+      { q: "12. أين يستخدم الهدايا أكثر؟", options: ["العمل أو الجامعة", "الطلعات والسهرات", "السفر", "المنزل"] },
+      { q: "13. عادة صغيرة تغيّر مزاجه بسرعة", options: ["موسيقى", "مشروب ساخن", "لقاء الأصدقاء", "هدوء منفرد"] },
+      { q: "14. هل لديه حساسية أو شيء لا يفضله؟", options: ["روائح قوية", "ألوان فاقعة", "حلويات مفرطة", "لا يوجد"] },
+      { q: "15. الإحساس المطلوب لحظة فتح الصندوق", options: ["فخامة وهيبة", "دهشة وضحكة", "دفء وقرب", "فضول وشغف"] }
+    ];
+
+    let senderGender = "ذكر";
+    let currentStep = 0;
+    let selectedTier = "$25";
+    const answers = Array(QUESTIONS.length).fill(null);
+    const notes = Array(QUESTIONS.length).fill("");
+    const orderId = "BB_" + Math.floor(100 + Math.random() * 900);
+
+    const introSection = document.getElementById("introSection");
+    const quizSection = document.getElementById("quizSection");
+    const resultSection = document.getElementById("resultSection");
+    const stepCounter = document.getElementById("stepCounter");
+    const questionTitle = document.getElementById("questionTitle");
+    const optionsGrid = document.getElementById("optionsGrid");
+    const extraNoteInput = document.getElementById("extraNoteInput");
+    const progressBar = document.getElementById("progressBar");
+    const whatsappLink = document.getElementById("whatsappLink");
+    const policyCheckbox = document.getElementById("policyCheckbox");
+    const aiPromptArea = document.getElementById("aiPromptArea");
+
+    document.querySelectorAll("[data-sender]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-sender]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        senderGender = btn.dataset.sender;
+      });
+    });
+
+    document.getElementById("startQuizBtn").addEventListener("click", () => {
+      introSection.classList.add("hidden");
+      quizSection.classList.remove("hidden");
+      renderQuestion();
+    });
+
+    function renderQuestion() {
+      const item = QUESTIONS[currentStep];
+      stepCounter.textContent = `السؤال ${currentStep + 1} من ${QUESTIONS.length}`;
+      progressBar.style.width = `${((currentStep + 1) / QUESTIONS.length) * 100}%`;
+      questionTitle.textContent = item.q;
+      extraNoteInput.value = notes[currentStep] || "";
+      optionsGrid.innerHTML = "";
+      item.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (answers[currentStep] === opt ? " active" : "");
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          answers[currentStep] = opt;
+          renderQuestion();
+        });
+        optionsGrid.appendChild(btn);
+      });
+      document.getElementById("prevBtn").disabled = currentStep === 0;
+      document.getElementById("nextBtn").textContent = currentStep === QUESTIONS.length - 1 ? "إنهاء وعرض الفئات" : "التالي";
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      notes[currentStep] = extraNoteInput.value.trim();
+      if (currentStep > 0) { currentStep--; renderQuestion(); }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      notes[currentStep] = extraNoteInput.value.trim();
+      if (!answers[currentStep]) answers[currentStep] = "غير محدد";
+      if (currentStep < QUESTIONS.length - 1) {
+        currentStep++;
+        renderQuestion();
+      } else {
+        quizSection.classList.add("hidden");
+        resultSection.classList.remove("hidden");
+        document.getElementById("orderCodeBadge").textContent = `رمز الطلب: ${orderId}`;
+        document.getElementById("auraSummary").textContent = `المرسل: ${senderGender} | المستلم: ${answers[2] || "غير محدد"} | الفئة المرجعية قابلة للتأكيد عبر شام كاش.`;
+        updateOutputs();
+      }
+    });
+
+    document.querySelectorAll(".tier-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".tier-card").forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+        selectedTier = card.dataset.tier;
+        updateOutputs();
+      });
+    });
+
+    function updateOutputs() {
+      const area = document.getElementById("senderAreaInput").value.trim() || "دمشق";
+      const phone = document.getElementById("phoneInput").value.trim() || "غير مرفق";
+      const msg = `مرحباً، أود تأكيد طلب الصندوق السري\nالرمز: ${orderId}\nالفئة: ${selectedTier} (أو ما يعادلها بالليرة السورية)\nالمرسل: ${senderGender}\nالمنطقة: ${area}\nالهاتف: ${phone}\nالدفع: شام كاش`;
+      whatsappLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      whatsappLink.classList.toggle("disabled", !policyCheckbox.checked);
+
+      const summaryLines = QUESTIONS.map((item, idx) => {
+        const notePart = notes[idx] ? ` (ملاحظة: ${notes[idx]})` : "";
+        return `${item.q}: ${answers[idx] || "غير محدد"}${notePart}`;
+      }).join("\n");
+
+      aiPromptArea.value = `الرمز: ${orderId}\nالمرسل: ${senderGender}\nالفئة: ${selectedTier} (أو ما يعادلها بالليرة السورية)\n${summaryLines}\nالمطلوب: اقترح 3 تركيبات هدايا ضمن سقف تكلفة 65%-70% من الفئة مع مراعاة التنبيهات.`;
+    }
+
+    policyCheckbox.addEventListener("change", updateOutputs);
+    document.getElementById("senderAreaInput").addEventListener("input", updateOutputs);
+    document.getElementById("phoneInput").addEventListener("input", updateOutputs);
+
+    document.getElementById("openPolicyBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      document.getElementById("policyModal").classList.add("open");
+    });
+    document.getElementById("closePolicyBtn").addEventListener("click", () => {
+      document.getElementById("policyModal").classList.remove("open");
+    });
+
+    document.getElementById("togglePromptBtn").addEventListener("click", () => {
+      document.getElementById("promptPanel").classList.toggle("hidden");
+    });
+
+    document.getElementById("copyPromptBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(aiPromptArea.value);
+      } catch (_) {
+        aiPromptArea.select();
+        document.execCommand("copy");
+      }
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    });
+  </script>
+</body>
+</html>
