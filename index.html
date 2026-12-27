@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الصندوق السري | تجربة هدايا فاخرة ومجهولة</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0a0a0c',
+            charcoal: '#141418',
+            burgundy: '#6b0f1a',
+            burgundyRich: '#800020',
+            gold: '#d4af37',
+            goldSoft: '#e8d089',
+            goldMuted: '#9e8229'
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    html, body {
+      background-color: #0a0a0c;
+      color: #f3f0ea;
+      font-family: 'Tajawal', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      margin: 0;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Cairo', sans-serif;
+    }
+    .luxury-bg {
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(128, 0, 32, 0.36), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 15% 80%, rgba(107, 15, 26, 0.24), transparent 65%),
+        radial-gradient(circle at 85% 40%, rgba(212, 175, 55, 0.07), transparent 45%),
+        #0a0a0c;
+    }
+    .gold-card {
+      background: linear-gradient(160deg, rgba(24, 24, 30, 0.94), rgba(13, 13, 17, 0.97));
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .btn-burgundy {
+      background: linear-gradient(135deg, #800020 0%, #520a14 100%);
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      box-shadow: 0 10px 30px -10px rgba(128, 0, 32, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .btn-burgundy:hover:not(.is-disabled) {
+      background: linear-gradient(135deg, #990f2f 0%, #6b0f1a 100%);
+      border-color: #d4af37;
+      transform: translateY(-1px);
+    }
+    .btn-burgundy.is-disabled {
+      opacity: 0.48;
+      filter: grayscale(0.35);
+    }
+    .choice-card {
+      background: rgba(20, 20, 24, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+    .choice-card:hover {
+      border-color: rgba(212, 175, 55, 0.38);
+      background: rgba(30, 22, 25, 0.92);
+    }
+    .choice-card.selected {
+      background: linear-gradient(145deg, rgba(107, 15, 26, 0.52), rgba(20, 20, 24, 0.96));
+      border-color: #d4af37;
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35), 0 10px 24px -12px rgba(128, 0, 32, 0.72);
+    }
+    .tier-card {
+      background: linear-gradient(170deg, rgba(22, 22, 27, 0.92), rgba(12, 12, 15, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .tier-card:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+    .tier-card.selected {
+      background: linear-gradient(160deg, rgba(107, 15, 26, 0.55), rgba(16, 14, 18, 0.96));
+      border-color: #d4af37;
+      box-shadow: 0 14px 36px -14px rgba(128, 0, 32, 0.8), 0 0 0 1px rgba(212, 175, 55, 0.4);
+    }
+    .fade-in {
+      animation: fadeSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .shimmer-text {
+      background: linear-gradient(90deg, #d4af37 0%, #f7e6ad 45%, #d4af37 75%, #b5922b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .lux-input {
+      background: rgba(10, 10, 12, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f5f2eb;
+      transition: all 0.2s ease;
+    }
+    .lux-input:focus {
+      outline: none;
+      border-color: #d4af37;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    }
+    .modal-backdrop {
+      background: rgba(5, 5, 7, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="luxury-bg min-h-screen flex flex-col justify-between">
+
+  <!-- Minimalist Sticky Header -->
+  <header class="w-full sticky top-0 z-40 backdrop-blur-md bg-obsidian/85 border-b border-gold/15">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-right focus:outline-none">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-burgundyRich to-obsidian border border-gold/50 flex items-center justify-center shadow-lg">
+          <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 12v10H4V12" />
+            <path d="M2 7h20v5H2z" />
+            <path d="M12 22V7" />
+            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-cairo font-extrabold text-sm sm:text-base tracking-wide text-white block leading-none">الصندوق السري</span>
+          <span class="text-[10px] text-goldSoft/80 tracking-wider">BLIND BOX · DAMASCUS</span>
+        </div>
+      </button>
+      <span class="text-[11px] px-3 py-1 rounded-full border border-gold/30 text-goldSoft bg-charcoal/70">
+        إصدار خاص
+      </span>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex-1">
+
+    <!-- ======================== 1. LANDING / HERO SECTION ======================== -->
+    <section id="heroSection" class="fade-in text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy/30 border border-gold/35 text-goldSoft text-xs mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+        <span>تجربة إهداء شاملة للجميع — شريك، صديق، عائلة، أو لنفسك</span>
+      </div>
+
+      <h1 class="font-cairo font-extrabold text-3xl sm:text-5xl leading-tight mb-4">
+        <span class="text-white">هدية لا تُشبه أحداً،</span>
+        <span class="block shimmer-text mt-1">تُصاغ من تفاصيل الشخصية</span>
+      </h1>
+
+      <p class="text-stone-300 text-sm sm:text-lg max-w-xl mx-auto leading-relaxed mb-8">
+        أجب عن 15 سؤالاً ذكياً ليكتشف نظامنا هالة الشخصية ويجهّز صندوقاً سرياً فاخراً يُسلّم في دمشق دون كشف المحتوى قبل لحظة الفتح.
+      </p>
+
+      <!-- Sender Gender Selector + Start CTA -->
+      <div class="gold-card rounded-3xl p-5 sm:p-7 max-w-xl mx-auto mb-8">
+        <div class="mb-5">
+          <p class="text-center text-xs sm:text-sm font-cairo font-semibold text-goldSoft mb-3">
+            اختر صفة المرسل (صاحب الطلب)
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" data-sender-gender="male" class="sender-gender choice-card rounded-2xl p-4 text-center">
+              <div class="font-cairo font-bold text-white text-base">أنا المرسل: ذكر</div>
+              <div class="text-[11px] text-stone-400 mt-1">توجيه الخطاب للمرسل</div>
+            </button>
+            <button type="button" data-sender-gender="female" class="sender-gender choice-card rounded-2xl p-4 text-center">
+              <div class="font-cairo font-bold text-white text-base">أنا المرسل: أنثى</div>
+              <div class="text-[11px] text-stone-400 mt-1">توجيه الخطاب للمرسلة</div>
+            </button>
+          </div>
+        </div>
+
+        <button id="startQuizBtn" type="button" class="btn-burgundy w-full py-4 px-8 rounded-2xl text-white font-cairo font-bold text-base sm:text-lg flex items-center justify-center gap-2.5">
+          <span>ابدأ الاختبار السري</span>
+          <svg class="w-5 h-5 text-goldSoft rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </button>
+
+        <p class="text-center text-[11px] text-stone-400 mt-3">
+          هذا الاختيار يخصك أنت كمرسل فقط — أما جنس المستلم فستحدده في السؤال الثالث.
+        </p>
+      </div>
+
+      <!-- Luxury Feature Pills -->
+      <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto">
+        <div class="rounded-2xl bg-charcoal/70 border border-white/5 p-3.5 text-center">
+          <div class="text-gold text-sm font-cairo font-bold mb-1">15 سؤالاً</div>
+          <div class="text-[11px] text-stone-400">تحليل ذوق دقيق</div>
+        </div>
+        <div class="rounded-2xl bg-charcoal/70 border border-white/5 p-3.5 text-center">
+          <div class="text-gold text-sm font-cairo font-bold mb-1">للجميع</div>
+          <div class="text-[11px] text-stone-400">أصدقاء، عائلة، كبلز</div>
+        </div>
+        <div class="rounded-2xl bg-charcoal/70 border border-white/5 p-3.5 text-center">
+          <div class="text-gold text-sm font-cairo font-bold mb-1">سرّي 100%</div>
+          <div class="text-[11px] text-stone-400">مفاجأة حتى الفتح</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 2. 15-QUESTION HYBRID WIZARD ======================== -->
+    <section id="quizSection" class="hidden fade-in">
+      <div class="gold-card rounded-3xl p-5 sm:p-8">
+        <!-- Progress Header -->
+        <div class="flex items-center justify-between text-xs text-stone-400 mb-2.5">
+          <span id="questionCounter" class="font-cairo font-semibold text-goldSoft">السؤال 1 من 15</span>
+          <span id="progressPercent">7%</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-obsidian overflow-hidden border border-white/5 mb-7">
+          <div id="progressBar" class="h-full rounded-full bg-gradient-to-l from-gold via-goldSoft to-burgundyRich transition-all duration-300" style="width: 7%;"></div>
+        </div>
+
+        <!-- Question Body -->
+        <div id="questionContainer" class="fade-in">
+          <h2 id="questionTitle" class="font-cairo font-bold text-xl sm:text-2xl text-white leading-snug mb-2"></h2>
+          <p id="questionSubtitle" class="text-xs sm:text-sm text-stone-400 mb-6"></p>
+
+          <!-- Options Grid -->
+          <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
+
+          <!-- Optional Free Text Input -->
+          <div class="mt-4">
+            <label for="freeTextInput" class="block text-xs text-goldSoft/90 mb-2">إضافة اختيارية بكلماتك (تساعدنا أكثر):</label>
+            <input id="freeTextInput" type="text" maxlength="120" placeholder="اكتب لمسة أو تفصيلاً إضافياً..."
+                   class="lux-input w-full rounded-xl px-4 py-3 text-sm placeholder:text-stone-500" />
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex items-center justify-between gap-3 mt-8 pt-5 border-t border-white/10">
+          <button id="prevQuestionBtn" type="button" class="px-5 py-3 rounded-xl border border-white/15 text-stone-300 text-sm hover:border-gold/40 hover:text-white transition">
+            السابق
+          </button>
+          <button id="nextQuestionBtn" type="button" class="btn-burgundy px-8 py-3 rounded-xl text-white font-cairo font-bold text-sm sm:text-base">
+            التالي
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 3. RESULT, TIERS, ORDER ======================== -->
+    <section id="resultSection" class="hidden fade-in space-y-6">
+
+      <!-- Personality Aura Card -->
+      <div class="gold-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-obsidian/90 border border-gold/40 text-xs text-goldSoft mb-4">
+            <span>رمز الطلب الخاص بك:</span>
+            <strong id="orderIdDisplay" class="font-cairo tracking-widest text-gold text-sm">BB-000</strong>
+          </div>
+
+          <p class="text-xs text-stone-400 tracking-wider mb-1">هالة الشخصية المكتشفة</p>
+          <h2 id="auraTitle" class="font-cairo font-extrabold text-2xl sm:text-4xl shimmer-text mb-3"></h2>
+          <p id="auraDescription" class="text-stone-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-5"></p>
+
+          <div id="auraTags" class="flex flex-wrap items-center justify-center gap-2"></div>
+
+          <p class="text-[11px] text-stone-500 mt-5">
+            تبقى محتويات الصندوق سرّية تماماً ولا تُكشف إلا لحظة الفتح.
+          </p>
+        </div>
+      </div>
+
+      <!-- Box Tier Selection -->
+      <div class="gold-card rounded-3xl p-6 sm:p-8">
+        <div class="mb-5">
+          <h3 class="font-cairo font-bold text-xl sm:text-2xl text-white">اختر فئة الصندوق السري</h3>
+          <p class="text-xs sm:text-sm text-stone-400 mt-1">كل فئة تحدّد سقف القطع والتنسيق المختار خصيصاً ضمن الهالة المكتشفة.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5" id="tierGrid">
+          <!-- Tier 1: $25 -->
+          <button type="button" data-tier="whisper" class="tier-card rounded-2xl p-5 text-right flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-white/5 text-stone-300 border border-white/10">بداية أنيقة</span>
+                <span class="tier-check w-5 h-5 rounded-full border border-gold/40 flex items-center justify-center text-[11px]"></span>
+              </div>
+              <div class="font-cairo font-bold text-lg text-white">الهمسة السرية</div>
+              <div class="font-cairo font-extrabold text-2xl text-gold mt-1">$25</div>
+              <div class="text-[11px] text-goldSoft/85 mt-0.5">أو ما يعادلها بالليرة السورية</div>
+            </div>
+            <p class="text-xs text-stone-400 mt-3 leading-relaxed">لمسة مختارة بذوق مع تغليف فاخر وكرت سرّي.</p>
+          </button>
+
+          <!-- Tier 2: $50 (Default) -->
+          <button type="button" data-tier="velvet" class="tier-card selected rounded-2xl p-5 text-right flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-gold/20 text-goldSoft border border-gold/40 font-semibold">الأكثر طلباً</span>
+                <span class="tier-check w-5 h-5 rounded-full bg-gold text-obsidian font-bold flex items-center justify-center text-[11px]">✓</span>
+              </div>
+              <div class="font-cairo font-bold text-lg text-white">اللمسة المخملية</div>
+              <div class="font-cairo font-extrabold text-2xl text-gold mt-1">$50</div>
+              <div class="text-[11px] text-goldSoft/85 mt-0.5">أو ما يعادلها بالليرة السورية</div>
+            </div>
+            <p class="text-xs text-stone-400 mt-3 leading-relaxed">توازن مثالي بين الفخامة والتميّز مع تجربة فتح لا تُنسى.</p>
+          </button>
+
+          <!-- Tier 3: $100 -->
+          <button type="button" data-tier="royal" class="tier-card rounded-2xl p-5 text-right flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-burgundy/40 text-goldSoft border border-gold/30">إصدار فاخر</span>
+                <span class="tier-check w-5 h-5 rounded-full border border-gold/40 flex items-center justify-center text-[11px]"></span>
+              </div>
+              <div class="font-cairo font-bold text-lg text-white">الصندوق الملكي</div>
+              <div class="font-cairo font-extrabold text-2xl text-gold mt-1">$100</div>
+              <div class="text-[11px] text-goldSoft/85 mt-0.5">أو ما يعادلها بالليرة السورية</div>
+            </div>
+            <p class="text-xs text-stone-400 mt-3 leading-relaxed">تجربة استثنائية متكاملة بتفاصيل منتقاة بعناية قصوى.</p>
+          </button>
+        </div>
+
+        <p class="text-[11px] sm:text-xs text-goldSoft/85 bg-obsidian/70 border border-gold/20 rounded-xl px-4 py-2.5 mt-4 leading-relaxed">
+          الأسعار مرجعية بالدولار؛ يتم تأكيد المبلغ النهائي وما يعادله بالليرة السورية وطريقة الدفع عبر <strong>شام كاش</strong> على واتساب قبل التجهيز.
+        </p>
+      </div>
+
+      <!-- Order Form & Policy -->
+      <div class="gold-card rounded-3xl p-6 sm:p-8">
+        <h3 class="font-cairo font-bold text-xl sm:text-2xl text-white mb-1">بيانات التوصيل وتأكيد الطلب</h3>
+        <p class="text-xs sm:text-sm text-stone-400 mb-6">تُرسل هذه البيانات فقط في رسالة واتساب مختصرة لتثبيت طلبك بسرعة.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+          <div>
+            <label for="senderName" class="block text-xs text-goldSoft mb-1.5">اسم المرسل <span class="text-burgundyRich">*</span></label>
+            <input id="senderName" type="text" placeholder="اسمك الكامل أو اللقب" class="lux-input w-full rounded-xl px-4 py-3 text-sm" />
+          </div>
+          <div>
+            <label for="recipientName" class="block text-xs text-goldSoft mb-1.5">اسم المستلم <span class="text-burgundyRich">*</span></label>
+            <input id="recipientName" type="text" placeholder="اسم الشخص الذي سيستلم الصندوق" class="lux-input w-full rounded-xl px-4 py-3 text-sm" />
+          </div>
+          <div>
+            <label for="recipientLocation" class="block text-xs text-goldSoft mb-1.5">موقع المستلم (دمشق) <span class="text-burgundyRich">*</span></label>
+            <input id="recipientLocation" type="text" placeholder="مثال: أبو رمانة / المزة / المالكي" class="lux-input w-full rounded-xl px-4 py-3 text-sm" />
+          </div>
+          <div>
+            <label for="recipientPhone" class="block text-xs text-goldSoft mb-1.5">رقم هاتف المستلم <span class="text-burgundyRich">*</span></label>
+            <input id="recipientPhone" type="tel" dir="ltr" placeholder="09xxxxxxxx" class="lux-input w-full rounded-xl px-4 py-3 text-sm text-right" />
+          </div>
+        </div>
+
+        <!-- Mandatory Policy Checkbox -->
+        <label class="flex items-start gap-3 cursor-pointer select-none bg-obsidian/60 border border-white/10 rounded-2xl p-3.5 mb-5 hover:border-gold/30 transition">
+          <input id="policyCheckbox" type="checkbox" class="mt-1 w-4 h-4 accent-[#d4af37] rounded cursor-pointer shrink-0" />
+          <span class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+            أوافق على
+            <button id="openPolicyBtn" type="button" class="text-gold underline underline-offset-4 hover:text-goldSoft font-semibold">
+              سياسة الاستخدام وشروط الصندوق السري
+            </button>
+          </span>
+        </label>
+
+        <!-- Inline Error Toast -->
+        <div id="orderErrorToast" class="hidden mb-4 rounded-xl bg-burgundy/40 border border-red-400/40 px-4 py-2.5 text-center text-xs text-red-100 font-semibold"></div>
+
+        <!-- Real Anchor Tag for iOS/Safari-Safe WhatsApp Redirection -->
+        <a id="whatsappLink"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-disabled="true"
+           class="btn-burgundy is-disabled w-full rounded-2xl py-4 px-6 text-white font-cairo font-bold text-base sm:text-lg flex items-center justify-center gap-3 no-underline">
+          <svg class="w-5 h-5 fill-goldSoft shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 005.82 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.24-6.2-3.51-8.4zM12.07 21.8h-.01a9.86 9.86 0 01-5.02-1.37l-.36-.21-3.7.97.99-3.6-.23-.37a9.84 9.84 0 01-1.51-5.26C2.23 6.53 6.64 2.12 12.07 2.12c2.63 0 5.1 1.02 6.96 2.88a9.78 9.78 0 012.88 6.96c0 5.43-4.42 9.84-9.84 9.84zm5.4-7.37c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          <span>تأكيد الطلب السري عبر واتساب</span>
+        </a>
+
+        <p id="formHint" class="text-center text-[11px] text-stone-400 mt-3">
+          يرجى تعبئة الحقول الأربعة والموافقة على سياسة الاستخدام لتفعيل زر التأكيد.
+        </p>
+
+        <div class="text-center mt-5">
+          <button id="restartBtn" type="button" class="text-xs text-stone-400 hover:text-gold transition underline underline-offset-4">
+            إعادة الاختبار بأسئلة جديدة
+          </button>
+        </div>
+      </div>
+
+      <!-- Discreet Collapsible AI Prompt Panel (Separate from WhatsApp) -->
+      <div class="rounded-2xl bg-charcoal/70 border border-white/10 overflow-hidden">
+        <button id="togglePromptPanel" type="button" class="w-full px-5 py-3.5 flex items-center justify-between text-right hover:bg-white/[0.02] transition">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-gold/60"></span>
+            <span class="text-xs sm:text-sm text-stone-300 font-cairo font-semibold">ملخص التحليل الداخلي (نسخ البرومبت)</span>
+          </div>
+          <svg id="promptChevron" class="w-4 h-4 text-goldSoft transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+
+        <div id="promptPanelBody" class="hidden px-5 pb-5 pt-1 border-t border-white/5">
+          <p class="text-[11px] text-stone-400 mb-3 leading-relaxed">
+            هذا النص منفصل تماماً عن رسالة واتساب، ومخصص لنسخه إلى شات التحليل الخارجي باستخدام رمز الطلب (<span id="promptOrderIdTag" class="text-gold font-semibold">BB-000</span>).
+          </p>
+          <pre id="aiPromptPreview" class="bg-obsidian border border-white/10 rounded-xl p-3.5 text-[11px] text-stone-300 whitespace-pre-wrap leading-relaxed max-h-52 overflow-y-auto mb-3 font-tajawal"></pre>
+          <button id="copyPromptBtn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-obsidian border border-gold/35 text-goldSoft text-xs font-cairo font-bold hover:bg-burgundy/30 hover:border-gold transition flex items-center justify-center gap-2">
+            <span>نسخ البرومبت</span>
+          </button>
+          <div id="copyToast" class="hidden mt-2.5 text-center text-xs text-emerald-400 font-semibold">
+            تم نسخ البرومبت بنجاح ✓
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="w-full py-6 border-t border-white/5 text-center text-[11px] text-stone-500">
+    <div class="max-w-3xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>© 2026 الصندوق السري — دمشق</span>
+      <button id="footerPolicyBtn" type="button" class="text-stone-400 hover:text-gold transition">سياسة الاستخدام والسرية</button>
+    </div>
+  </footer>
+
+  <!-- ======================== USAGE POLICY MODAL ======================== -->
+  <div id="policyModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="gold-card w-full max-w-lg rounded-3xl p-6 sm:p-7 relative fade-in max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-gold/20">
+        <h3 class="font-cairo font-bold text-lg sm:text-xl text-white">سياسة الاستخدام وشروط الصندوق السري</h3>
+        <button id="closePolicyBtn" type="button" class="w-8 h-8 rounded-full bg-obsidian border border-white/15 text-stone-300 hover:text-white hover:border-gold flex items-center justify-center text-lg leading-none" aria-label="إغلاق">×</button>
+      </div>
+
+      <ul class="space-y-3.5 text-xs sm:text-sm text-stone-300 leading-relaxed">
+        <li class="flex items-start gap-2.5">
+          <span class="text-gold font-bold mt-0.5">1.</span>
+          <span><strong class="text-white">طبيعة الصندوق السري:</strong> التجربة مبنية على المفاجأة وتحليل الذوق العام ضمن الفئة المختارة؛ لا يُقبل الاسترجاع أو التبديل بسبب اختلاف الذوق الشخصي بعد التجهيز.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="text-gold font-bold mt-0.5">2.</span>
+          <span><strong class="text-white">الدفع والتأكيد (شام كاش):</strong> يتم إرسال كود شام كاش عبر واتساب بعد استلام الطلب، ولا يبدأ التجهيز أو الشراء إلا بعد وصول إشعار التحويل المؤكد.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="text-gold font-bold mt-0.5">3.</span>
+          <span><strong class="text-white">مسؤولية البيانات:</strong> يقرّ المرسل بصحة اسم المستلم ورقمه وموقعه، ويتحمل مسؤولية الإهداء السري وعدم استخدام الخدمة لأي غرض مسيء أو غير قانوني.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="text-gold font-bold mt-0.5">4.</span>
+          <span><strong class="text-white">التلف أو النقص:</strong> يقتصر الاستبدال أو التعويض فقط على القطع التالفة أو المكسورة أو الناقصة المثبتة بتصوير لحظة فتح الصندوق.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="text-gold font-bold mt-0.5">5.</span>
+          <span><strong class="text-white">التسعير المرجعي:</strong> الأسعار المعروضة بالدولار مرجعية، ويُؤكّد المبلغ النهائي والعملة وتكلفة التوصيل عبر واتساب قبل التحويل.</span>
+        </li>
+      </ul>
+
+      <button id="acceptClosePolicyBtn" type="button" class="btn-burgundy w-full mt-6 py-3 rounded-xl text-white font-cairo font-bold text-sm">
+        موافق وإغلاق
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================== APPLICATION SCRIPT ======================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Hidden WhatsApp destination number (never displayed in UI)
+      const WA_NUMBER = '963952614088';
+
+      // Box Tiers ($25 / $50 / $100 with Syrian Pound equivalent note)
+      const TIERS = {
+        whisper: { label: 'الهمسة السرية ($25 أو ما يعادلها بالليرة السورية)', price: '$25', name: 'الهمسة السرية' },
+        velvet:  { label: 'اللمسة المخملية ($50 أو ما يعادلها بالليرة السورية)', price: '$50', name: 'اللمسة المخملية' },
+        royal:   { label: 'الصندوق الملكي ($100 أو ما يعادلها بالليرة السورية)', price: '$100', name: 'الصندوق الملكي' }
+      };
+
+      // Exact 15-Question Hybrid Wizard (minimal/no emojis)
+      const QUESTIONS = [
+        {
+          title: 'عمر المستلم',
+          subtitle: 'يساعدنا تحديد الفئة العمرية على اختيار تفاصيل تلائم أسلوب حياته.',
+          freePlaceholder: 'مثال: عمره الدقيق أو مرحلته (طالب/موظف)...',
+          options: [
+            { id: 'under_18', label: 'أقل من 18', vibe: 'minimal' },
+            { id: '18_24', label: '18 – 24', vibe: 'velvet' },
+            { id: '25_34', label: '25 – 34', vibe: 'noir' },
+            { id: '35_plus', label: '35+', vibe: 'amber' }
+          ]
+        },
+        {
+          title: 'هل يفضل الأركيلة أو الدخان أو السجائر الإلكترونية؟',
+          subtitle: 'سؤال مهم لاختيار إكسسوارات مناسبة أو تجنّبها تماماً.',
+          freePlaceholder: 'مثال: نكهة معسّل مفضلة أو نوع محدد...',
+          options: [
+            { id: 'argileh', label: 'أركيلة', vibe: 'velvet' },
+            { id: 'smoke', label: 'دخان', vibe: 'noir' },
+            { id: 'vape', label: 'سجائر إلكترونية / فيب', vibe: 'minimal' },
+            { id: 'none_smoke', label: 'لا شيء', vibe: 'amber' }
+          ]
+        },
+        {
+          title: 'هل المستلم ذكر أم أنثى؟',
+          subtitle: 'لتأكيد الطابع النهائي للقطع والتغليف الخاص بالمستلم داخل الصندوق.',
+          freePlaceholder: 'مثال: ملاحظة إضافية حول الأسلوب...',
+          options: [
+            { id: 'gender_male', label: 'ذكر', vibe: 'noir' },
+            { id: 'gender_female', label: 'أنثى', vibe: 'velvet' }
+          ]
+        },
+        {
+          title: 'ما هي شخصية المستلم؟',
+          subtitle: 'اختر الوصف الأقرب لحضوره وطاقته بين الناس.',
+          freePlaceholder: 'مثال: صف الشخصية بكلمة أو جملة قصيرة...',
+          options: [
+            { id: 'calm_mysterious', label: 'هادئ وغامض', vibe: 'noir' },
+            { id: 'social_loved', label: 'اجتماعي ومحبوب', vibe: 'amber' },
+            { id: 'practical_organized', label: 'عملي ومنظم', vibe: 'minimal' },
+            { id: 'romantic_sensitive', label: 'رومانسي وحساس', vibe: 'amber' },
+            { id: 'adventurous_bold', label: 'مغامر وجريء', vibe: 'velvet' }
+          ]
+        },
+        {
+          title: 'لون الشخصية المفضل',
+          subtitle: 'نستلهم منه تناغم التغليف وتفاصيل الصندوق.',
+          freePlaceholder: 'مثال: درجة لون محددة يحبها...',
+          options: [
+            { id: 'black_gray', label: 'أسود / رمادي', vibe: 'noir' },
+            { id: 'burgundy_dark_red', label: 'برغندي / أحمر داكن', vibe: 'velvet' },
+            { id: 'white_beige', label: 'أبيض / بيج', vibe: 'minimal' },
+            { id: 'blue_navy', label: 'أزرق / كحلي', vibe: 'noir' },
+            { id: 'green_olive', label: 'أخضر / زيتي', vibe: 'amber' },
+            { id: 'gold_brown', label: 'ذهبي / بني', vibe: 'amber' }
+          ]
+        },
+        {
+          title: 'نوع الطعام الذي تفضله الشخصية',
+          subtitle: 'الذوق في الطعام يعكس طابع الشخصية ويكمل الهالة.',
+          freePlaceholder: 'مثال: أكلة مفضلة أو مطعم معين...',
+          options: [
+            { id: 'oriental_grill', label: 'شاورما / مشاوي وشرقي', vibe: 'amber' },
+            { id: 'burger_fast', label: 'برغر / فاست فود', vibe: 'velvet' },
+            { id: 'pasta_italian', label: 'باستا / إيطالي', vibe: 'noir' },
+            { id: 'sweets_choco', label: 'حلويات وشوكولا', vibe: 'amber' },
+            { id: 'sushi_seafood', label: 'سوشي / مأكولات بحرية', vibe: 'minimal' },
+            { id: 'healthy_light', label: 'صحي وخفيف', vibe: 'minimal' }
+          ]
+        },
+        {
+          title: 'شو أقرب مشروب لمزاجه/ها اليومي؟',
+          subtitle: 'سؤال سريع يضبط إيقاع الصندوق.',
+          freePlaceholder: 'مثال: ماتشا، إسبريسو، متة...',
+          options: [
+            { id: 'arabic_turkish_coffee', label: 'قهوة عربية / تركي مرة', vibe: 'noir' },
+            { id: 'latte_iced_coffee', label: 'لاتيه / قهوة باردة', vibe: 'amber' },
+            { id: 'tea_herbs', label: 'شاي وأعشاب', vibe: 'minimal' },
+            { id: 'energy_juices', label: 'مشروبات طاقة / عصائر', vibe: 'velvet' }
+          ]
+        },
+        {
+          title: 'كيف يفضّل/تفضّل قضاء وقت الفراغ؟',
+          subtitle: 'الروتين المفضل يكشف نوع الهدايا التي تُستخدم فعلاً.',
+          freePlaceholder: 'مثال: هواية معينة...',
+          options: [
+            { id: 'nights_cafes', label: 'سهر ومقاهي', vibe: 'velvet' },
+            { id: 'home_movies', label: 'هدوء بالبيت وأفلام', vibe: 'minimal' },
+            { id: 'travel_adventure', label: 'سفر ومغامرات', vibe: 'velvet' },
+            { id: 'sports_gym', label: 'رياضة وجيم', vibe: 'minimal' },
+            { id: 'friends_hangouts', label: 'طلعات مع الأصدقاء', vibe: 'amber' }
+          ]
+        },
+        {
+          title: 'شو الأسلوب الأقرب للبسه/ها وإطلالته؟',
+          subtitle: 'اختر الانطباع الأول للإطلالة المعتادة.',
+          freePlaceholder: 'مثال: تفاصيل أو ستايل محدد...',
+          options: [
+            { id: 'classic_formal', label: 'كلاسيك رسمي', vibe: 'noir' },
+            { id: 'casual_modern', label: 'كاجوال عصري', vibe: 'minimal' },
+            { id: 'streetwear_comfy', label: 'ستريت وير مريح', vibe: 'velvet' },
+            { id: 'luxury_striking', label: 'فخم ولافت', vibe: 'noir' }
+          ]
+        },
+        {
+          title: 'شو أكثر روائح تجذبه/ها؟',
+          subtitle: 'حتى لو لم تكن الهدية عطراً، الرائحة ترسم الهالة.',
+          freePlaceholder: 'مثال: مسك، خشب الصندل، لافندر...',
+          options: [
+            { id: 'oud_oriental', label: 'عود وشرقي فخم', vibe: 'noir' },
+            { id: 'french_calm', label: 'فرنسي هادئ', vibe: 'minimal' },
+            { id: 'vanilla_sweet', label: 'فانيليا وحلو', vibe: 'amber' },
+            { id: 'fresh_citrus', label: 'منعش وحمضيات', vibe: 'minimal' },
+            { id: 'no_perfume', label: 'بدون عطور', vibe: 'velvet' }
+          ]
+        },
+        {
+          title: 'هل يميل/تميل للقطع العملية أو التذكارية؟',
+          subtitle: 'لموازنة قيمة الاستخدام مع القيمة العاطفية.',
+          freePlaceholder: 'مثال: يحب الهدايا التي تدوم طويلاً...',
+          options: [
+            { id: 'daily_use', label: 'شيء يُستخدم يومياً', vibe: 'minimal' },
+            { id: 'decor_aesthetic', label: 'ديكور ولمسة جمالية', vibe: 'amber' },
+            { id: 'visible_accessory', label: 'إكسسوار ظاهر', vibe: 'noir' },
+            { id: 'weird_unique', label: 'مفاجأة غريبة ومميزة', vibe: 'velvet' }
+          ]
+        },
+        {
+          title: 'وين أكثر وقت بيستعمل/تستعمل فيه الهدايا والإكسسوارات؟',
+          subtitle: 'لتناسب تفاصيل الصندوق البيئة اليومية.',
+          freePlaceholder: 'مثال: بالسيارة أو المكتب...',
+          options: [
+            { id: 'work_uni', label: 'بالشغل / الجامعة', vibe: 'minimal' },
+            { id: 'outings_nights', label: 'بالطلعات والسهرات', vibe: 'velvet' },
+            { id: 'travel_trips', label: 'بالسفر والمشاوير', vibe: 'noir' },
+            { id: 'at_home', label: 'بالبيت', vibe: 'amber' }
+          ]
+        },
+        {
+          title: 'شو العادة الصغيرة اللي بتغيّر مزاجه/ها بسرعة؟',
+          subtitle: 'لمسة تفهم المزاج وتصنع فرقاً فورياً.',
+          freePlaceholder: 'مثال: موسيقى أو عادة معينة...',
+          options: [
+            { id: 'music_songs', label: 'موسيقى وأغاني', vibe: 'velvet' },
+            { id: 'cup_coffee', label: 'فنجان قهوة', vibe: 'noir' },
+            { id: 'night_with_friends', label: 'سهرة مع الأصحاب', vibe: 'amber' },
+            { id: 'quiet_alone', label: 'لحظة هدوء لوحده/ها', vibe: 'minimal' }
+          ]
+        },
+        {
+          title: 'هل عنده/ها حساسية أو شي ما بيحبه/ها أبداً؟',
+          subtitle: 'معلومة صغيرة تحمينا من أي اختيار غير مناسب.',
+          freePlaceholder: 'اكتب أي حساسية أو شيء لا يُفضّل أبداً...',
+          options: [
+            { id: 'no_strong_scents', label: 'روائح قوية', vibe: 'minimal' },
+            { id: 'no_loud_colors', label: 'ألوان فاقعة', vibe: 'noir' },
+            { id: 'no_much_sweets', label: 'حلويات كثيرة', vibe: 'minimal' },
+            { id: 'no_specific', label: 'لا يوجد شيء محدد', vibe: 'amber' }
+          ]
+        },
+        {
+          title: 'شو الإحساس اللي بدك يوصله أول ما يفتح الصندوق؟',
+          subtitle: 'اللحظة الأولى هي سر تجربة الصندوق السري.',
+          freePlaceholder: 'اكتب كلمة سرّية أو تلميحاً صغيراً لنا...',
+          options: [
+            { id: 'luxury_prestige', label: 'فخامة وهيبة', vibe: 'noir' },
+            { id: 'surprise_laugh', label: 'دهشة وضحكة', vibe: 'velvet' },
+            { id: 'warmth_closeness', label: 'دفء وقرب', vibe: 'amber' },
+            { id: 'passion_curiosity', label: 'شغف وفضول', vibe: 'velvet' }
+          ]
+        }
+      ];
+
+      // Poetic Aura Profiles (no gift spoilers)
+      const AURAS = {
+        noir: {
+          title: 'هالة المخمل الأسود',
+          desc: 'شخصية ذات حضور هادئ لكنه لا يُنسى. تميل إلى التفاصيل الثقيلة والأناقة الكلاسيكية التي تترك أثراً عميقاً من اللحظة الأولى.',
+          tags: ['فخامة هادئة', 'حضور غامض', 'كلاسيك معاصر', 'عمق وأناقة']
+        },
+        velvet: {
+          title: 'هالة البرغندي الجريء',
+          desc: 'روح متفرّدة لا ترضى بالمألوف. تعشق المفاجآت غير المتوقعة والتفاصيل التي تحمل شخصية قوية ولمسة من الترف الخفيّ.',
+          tags: ['تفرّد', 'جاذبية لافتة', 'تفاصيل جريئة', 'شغف']
+        },
+        amber: {
+          title: 'هالة العنبر الدافئ',
+          desc: 'طاقة قريبة للقلب تمزج بين الذوق الراقي والدفء العاطفي. ما يسعدها حقاً هو الشعور بأن الاختيار صُنع ليشبه تفاصيلها الصغيرة.',
+          tags: ['دفء', 'معنى عميق', 'رقي ناعم', 'لمسة عاطفية']
+        },
+        minimal: {
+          title: 'هالة البساطة الملكية',
+          desc: 'ذوق نقي ومتوازن يقدّر الجودة قبل الكثرة. تختار دائماً ما يجمع بين الأناقة الهادئة والقيمة الحقيقية في التفاصيل اليومية.',
+          tags: ['نقاء', 'توازن', 'أناقة عملية', 'ذوق نظيف']
+        }
+      };
+
+      // State
+      let senderGender = ''; // 'male' | 'female' | ''
+      let currentQuestion = 0;
+      let answers = QUESTIONS.map(() => ({ optionId: null, label: '', vibe: null, freeText: '' }));
+      let selectedTier = 'velvet';
+      let orderId = '';
+      let computedVibe = 'velvet';
+
+      // DOM Elements
+      const heroSection = document.getElementById('heroSection');
+      const quizSection = document.getElementById('quizSection');
+      const resultSection = document.getElementById('resultSection');
+
+      const questionCounter = document.getElementById('questionCounter');
+      const progressPercent = document.getElementById('progressPercent');
+      const progressBar = document.getElementById('progressBar');
+      const questionContainer = document.getElementById('questionContainer');
+      const questionTitle = document.getElementById('questionTitle');
+      const questionSubtitle = document.getElementById('questionSubtitle');
+      const optionsGrid = document.getElementById('optionsGrid');
+      const freeTextInput = document.getElementById('freeTextInput');
+      const prevQuestionBtn = document.getElementById('prevQuestionBtn');
+      const nextQuestionBtn = document.getElementById('nextQuestionBtn');
+
+      const senderNameInput = document.getElementById('senderName');
+      const recipientNameInput = document.getElementById('recipientName');
+      const recipientLocationInput = document.getElementById('recipientLocation');
+      const recipientPhoneInput = document.getElementById('recipientPhone');
+      const policyCheckbox = document.getElementById('policyCheckbox');
+      const whatsappLink = document.getElementById('whatsappLink');
+      const orderErrorToast = document.getElementById('orderErrorToast');
+      const formHint = document.getElementById('formHint');
+
+      function showSection(sectionEl) {
+        [heroSection, quizSection, resultSection].forEach((el) => el.classList.add('hidden'));
+        sectionEl.classList.remove('hidden');
+        sectionEl.classList.remove('fade-in');
+        void sectionEl.offsetWidth;
+        sectionEl.classList.add('fade-in');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function generateOrderId() {
+        return `BB-${Math.floor(100 + Math.random() * 900)}`;
+      }
+
+      function syncSenderGenderUI() {
+        document.querySelectorAll('.sender-gender').forEach((btn) => {
+          btn.classList.toggle('selected', btn.dataset.senderGender === senderGender);
+        });
+      }
+
+      document.querySelectorAll('.sender-gender').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          senderGender = btn.dataset.senderGender;
+          syncSenderGenderUI();
+        });
+      });
+
+      function startQuiz() {
+        currentQuestion = 0;
+        renderQuestion();
+        showSection(quizSection);
+      }
+
+      document.getElementById('startQuizBtn').addEventListener('click', startQuiz);
+      document.getElementById('brandHomeBtn').addEventListener('click', () => showSection(heroSection));
+
+      function renderQuestion() {
+        const q = QUESTIONS[currentQuestion];
+        const currentAns = answers[currentQuestion];
+        const total = QUESTIONS.length;
+        const pct = Math.round(((currentQuestion + 1) / total) * 100);
+
+        questionCounter.textContent = `السؤال ${currentQuestion + 1} من ${total}`;
+        progressPercent.textContent = `${pct}%`;
+        progressBar.style.width = `${pct}%`;
+
+        questionTitle.textContent = q.title;
+        questionSubtitle.textContent = q.subtitle;
+        freeTextInput.placeholder = q.freePlaceholder;
+        freeTextInput.value = currentAns.freeText || '';
+
+        optionsGrid.innerHTML = '';
+        q.options.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `choice-card rounded-2xl p-4 text-right flex items-center gap-3 ${currentAns.optionId === opt.id ? 'selected' : ''}`;
+          btn.innerHTML = `
+            <span class="w-2 h-2 rounded-full ${currentAns.optionId === opt.id ? 'bg-gold' : 'bg-gold/30'} shrink-0 transition-colors"></span>
+            <span class="text-xs sm:text-sm font-cairo font-semibold text-white leading-snug">${opt.label}</span>
+          `;
+          btn.addEventListener('click', () => {
+            answers[currentQuestion].optionId = opt.id;
+            answers[currentQuestion].label = opt.label;
+            answers[currentQuestion].vibe = opt.vibe;
+
+            optionsGrid.querySelectorAll('.choice-card').forEach((c) => {
+              c.classList.remove('selected');
+              const dot = c.querySelector('span');
+              if (dot) {
+                dot.classList.remove('bg-gold');
+                dot.classList.add('bg-gold/30');
+              }
+            });
+            btn.classList.add('selected');
+            const activeDot = btn.querySelector('span');
+            if (activeDot) {
+              activeDot.classList.remove('bg-gold/30');
+              activeDot.classList.add('bg-gold');
+            }
+          });
+          optionsGrid.appendChild(btn);
+        });
+
+        nextQuestionBtn.textContent = currentQuestion === total - 1 ? 'كشف هالة الشخصية' : 'التالي';
+
+        questionContainer.classList.remove('fade-in');
+        void questionContainer.offsetWidth;
+        questionContainer.classList.add('fade-in');
+      }
+
+      freeTextInput.addEventListener('input', () => {
+        answers[currentQuestion].freeText = freeTextInput.value.trim();
+      });
+
+      prevQuestionBtn.addEventListener('click', () => {
+        if (currentQuestion === 0) {
+          showSection(heroSection);
+        } else {
+          currentQuestion--;
+          renderQuestion();
+        }
+      });
+
+      nextQuestionBtn.addEventListener('click', () => {
+        answers[currentQuestion].freeText = freeTextInput.value.trim();
+        if (currentQuestion < QUESTIONS.length - 1) {
+          currentQuestion++;
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      });
+
+      function showResult() {
+        const scores = { noir: 0, velvet: 0, amber: 0, minimal: 0 };
+        answers.forEach((a) => {
+          if (a.vibe && scores[a.vibe] !== undefined) scores[a.vibe]++;
+        });
+
+        computedVibe = Object.keys(scores).reduce((best, key) => (scores[key] > scores[best] ? key : best), 'velvet');
+        const aura = AURAS[computedVibe];
+        orderId = generateOrderId();
+
+        document.getElementById('orderIdDisplay').textContent = orderId;
+        document.getElementById('promptOrderIdTag').textContent = orderId;
+        document.getElementById('auraTitle').textContent = aura.title;
+        document.getElementById('auraDescription').textContent = aura.desc;
+        document.getElementById('auraTags').innerHTML = aura.tags
+          .map((t) => `<span class="px-3 py-1 rounded-full text-[11px] bg-obsidian border border-gold/30 text-goldSoft"># ${t}</span>`)
+          .join('');
+
+        updateWhatsAppLink();
+        updateAiPromptPreview();
+        showSection(resultSection);
+      }
+
+      // Tier Selection
+      document.querySelectorAll('.tier-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          selectedTier = card.dataset.tier;
+          document.querySelectorAll('.tier-card').forEach((c) => {
+            const isMatch = c.dataset.tier === selectedTier;
+            c.classList.toggle('selected', isMatch);
+            const check = c.querySelector('.tier-check');
+            if (isMatch) {
+              check.textContent = '✓';
+              check.classList.add('bg-gold', 'text-obsidian', 'font-bold');
+              check.classList.remove('border-gold/40');
+            } else {
+              check.textContent = '';
+              check.classList.remove('bg-gold', 'text-obsidian', 'font-bold');
+              check.classList.add('border-gold/40');
+            }
+          });
+          updateWhatsAppLink();
+          updateAiPromptPreview();
+        });
+      });
+
+      function buildConciseWhatsAppMessage() {
+        return [
+          `رمز الطلب: ${orderId}`,
+          `اسم المرسل: ${senderNameInput.value.trim()}`,
+          `اسم المستلم: ${recipientNameInput.value.trim()}`,
+          `موقع المستلم: ${recipientLocationInput.value.trim()}`,
+          `رقم هاتف المستلم: ${recipientPhoneInput.value.trim()}`,
+          `نوع البوكس: ${TIERS[selectedTier].label}`
+        ].join('\n');
+      }
+
+      function isOrderValid() {
+        return Boolean(
+          senderNameInput.value.trim() &&
+          recipientNameInput.value.trim() &&
+          recipientLocationInput.value.trim() &&
+          recipientPhoneInput.value.trim() &&
+          policyCheckbox.checked
+        );
+      }
+
+      function updateWhatsAppLink() {
+        if (isOrderValid()) {
+          const msg = buildConciseWhatsAppMessage();
+          whatsappLink.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+          whatsappLink.classList.remove('is-disabled');
+          whatsappLink.setAttribute('aria-disabled', 'false');
+          orderErrorToast.classList.add('hidden');
+          formHint.textContent = 'جاهز للإرسال! اضغط الزر أعلاه لفتح واتساب مباشرة وتثبيت الطلب.';
+          formHint.classList.remove('text-stone-400');
+          formHint.classList.add('text-goldSoft');
+        } else {
+          whatsappLink.href = '#';
+          whatsappLink.classList.add('is-disabled');
+          whatsappLink.setAttribute('aria-disabled', 'true');
+          formHint.textContent = 'يرجى تعبئة الحقول الأربعة والموافقة على سياسة الاستخدام لتفعيل زر التأكيد.';
+          formHint.classList.add('text-stone-400');
+          formHint.classList.remove('text-goldSoft');
+        }
+      }
+
+      [senderNameInput, recipientNameInput, recipientLocationInput, recipientPhoneInput].forEach((el) => {
+        el.addEventListener('input', updateWhatsAppLink);
+      });
+      policyCheckbox.addEventListener('change', updateWhatsAppLink);
+
+      whatsappLink.addEventListener('click', (e) => {
+        if (!isOrderValid()) {
+          e.preventDefault();
+          const missing = [];
+          if (!senderNameInput.value.trim()) missing.push('اسم المرسل');
+          if (!recipientNameInput.value.trim()) missing.push('اسم المستلم');
+          if (!recipientLocationInput.value.trim()) missing.push('موقع المستلم');
+          if (!recipientPhoneInput.value.trim()) missing.push('رقم هاتف المستلم');
+          if (!policyCheckbox.checked) missing.push('الموافقة على سياسة الاستخدام');
+          orderErrorToast.textContent = `يرجى إكمال: ${missing.join('، ')}.`;
+          orderErrorToast.classList.remove('hidden');
+        }
+      });
+
+      function buildAiPrompt() {
+        const senderGenderLabel = senderGender === 'male' ? 'ذكر' : senderGender === 'female' ? 'أنثى' : 'غير محدد';
+        const recipientGenderLabel = answers[2].label || 'غير محدد';
+        const tierLabel = TIERS[selectedTier].label;
+        const auraLabel = AURAS[computedVibe].title;
+
+        const lines = QUESTIONS.map((q, idx) => {
+          const a = answers[idx];
+          const parts = [];
+          if (a.label) parts.push(a.label);
+          if (a.freeText) parts.push(`ملاحظة: ${a.freeText}`);
+          return `${idx + 1}. ${q.title}: ${parts.length ? parts.join(' | ') : 'لم يُحدد'}`;
+        }).join('\n');
+
+        return [
+          `المرجع: ${orderId} | الفئة: ${tierLabel}`,
+          `جنس المرسل (صاحب الطلب): ${senderGenderLabel} | جنس المستلم: ${recipientGenderLabel}`,
+          `الهالة المكتشفة: ${auraLabel}`,
+          '--- إجابات الأسئلة الـ 15 ---',
+          lines,
+          '--- المطلوب ---',
+          `اقترح 3 تشكيلات هدايا غير مكررة ضمن ميزانية (${tierLabel}) من (عطور، ساعات، قداحات فخمة، إكسسوارات، نظارات، مكياج، محافظ، ورد) مع الحفاظ على هامش ربح صافي 30%-35%.`
+        ].join('\n');
+      }
+
+      function updateAiPromptPreview() {
+        document.getElementById('aiPromptPreview').textContent = buildAiPrompt();
+      }
+
+      const togglePromptPanel = document.getElementById('togglePromptPanel');
+      const promptPanelBody = document.getElementById('promptPanelBody');
+      const promptChevron = document.getElementById('promptChevron');
+
+      togglePromptPanel.addEventListener('click', () => {
+        const isHidden = promptPanelBody.classList.toggle('hidden');
+        promptChevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+
+      document.getElementById('copyPromptBtn').addEventListener('click', () => {
+        const text = buildAiPrompt();
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          const toast = document.getElementById('copyToast');
+          toast.classList.remove('hidden');
+          setTimeout(() => toast.classList.add('hidden'), 2800);
+        } catch (err) {
+          // Silent fallback
+        }
+        document.body.removeChild(ta);
+      });
+
+      // Policy Modal Controls
+      const policyModal = document.getElementById('policyModal');
+      const openPolicyModal = () => policyModal.classList.remove('hidden');
+      const closePolicyModal = () => policyModal.classList.add('hidden');
+
+      document.getElementById('openPolicyBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        openPolicyModal();
+      });
+      document.getElementById('footerPolicyBtn').addEventListener('click', openPolicyModal);
+      document.getElementById('closePolicyBtn').addEventListener('click', closePolicyModal);
+      document.getElementById('acceptClosePolicyBtn').addEventListener('click', () => {
+        policyCheckbox.checked = true;
+        updateWhatsAppLink();
+        closePolicyModal();
+      });
+      policyModal.addEventListener('click', (e) => {
+        if (e.target === policyModal) closePolicyModal();
+      });
+
+      // Restart Experience
+      document.getElementById('restartBtn').addEventListener('click', () => {
+        answers = QUESTIONS.map(() => ({ optionId: null, label: '', vibe: null, freeText: '' }));
+        senderGender = '';
+        syncSenderGenderUI();
+        currentQuestion = 0;
+        policyCheckbox.checked = false;
+        updateWhatsAppLink();
+        showSection(heroSection);
+      });
+    })();
+  </script>
+</body>
+</html>
